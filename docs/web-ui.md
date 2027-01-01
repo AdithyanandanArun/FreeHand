@@ -36,7 +36,9 @@ add model tools, change messages, or introduce automatic agent workflows.
   a file after it changes; closing a tab does not delete the file. At most twelve previews are kept in page memory.
 - Text previews accept UTF-8 up to 2 MB; image file previews are limited to 4 MB. Unsupported documents,
   binary data, unreadable files and oversized files show an explanation. Use native open or download instead.
-  The API retains the session working-directory, session-directory and temporary-directory boundaries.
+  Preview, download and opening in an app are limited to the working directory, its registered Git worktrees,
+  the session directory and temporary directories. For direct absolute links to other local files, the menu offers
+  only **Show in Finder** / **Show in folder** and **Copy path**.
 - Each fenced code block has independent wrap and copy controls. Wrapping does not alter what is copied or sent.
   Copy feedback appears on the clicked control, including message copy buttons.
 
@@ -110,6 +112,12 @@ add model tools, change messages, or introduce automatic agent workflows.
   not counted as failed.
 
 ## Composer and model picker
+
+- **+** in the composer attaches images or files, and opens the additional folders, a side question, skills and MCP
+  servers. Pasting or dropping files works as before, and `/` still lists every command.
+- In an open conversation, type `/btw QUESTION` to ask about it in the side panel, even during a turn. You can ask
+  follow-up questions there. They are not saved, and reloading the page clears them. Each one is a
+  [separate model request](usage.md) and may incur additional costs.
 
 - **Settings → General → Next question** optionally suggests your next message in grey after a reply. Off by
   default, with a cost warning: each suggestion is a separate model request. Only Tab or Right fills the editor,
